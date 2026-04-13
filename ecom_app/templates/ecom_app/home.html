@@ -1,0 +1,36 @@
+{% extends "ecom_app/base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Precision in Every Detail.</h1>
+    <p>Discover our curated collection of premium die-cast models. From classic muscle to modern hypercars, find the perfect addition to your collection.</p>
+    <br>
+    <a href="{% url 'product_list' %}" class="btn-primary" style="margin-top: 1rem;">Shop the Collection</a>
+</div>
+
+<div class="grid">
+    {% for product in featured_products %}
+    <div class="card">
+        <div class="card-img-container">
+            {% if product.image_url %}
+            <img src="{{ product.image_url }}" alt="{{ product.name }}" class="card-img">
+            {% else %}
+            <!-- Placeholder if no image -->
+            <div style="color: var(--text-muted); font-size: 0.9rem;">No Image Available</div>
+            {% endif %}
+            <div class="card-img-overlay"></div>
+        </div>
+        <div class="card-body">
+            <div class="badge">{{ product.scale }} | {{ product.manufacturer }}</div>
+            <h3 class="card-title">{{ product.name }}</h3>
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem; line-height: 1.4;">{{ product.description|truncatewords:15 }}</p>
+            <div class="card-price">${{ product.price }}</div>
+            <a href="{% url 'product_detail' product.id product.slug %}" class="btn-outline" style="text-align: center;">View Details</a>
+        </div>
+    </div>
+    {% empty %}
+    <p style="grid-column: 1/-1; text-align: center; color: var(--text-muted);">No featured models available at the moment.</p>
+    {% endfor %}
+</div>
+{% endblock %}

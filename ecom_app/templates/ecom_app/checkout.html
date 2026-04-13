@@ -1,0 +1,137 @@
+{% extends "ecom_app/base.html" %}
+
+{% block title %}Checkout | Apex Die-Cast{% endblock %}
+
+{% block content %}
+<div class="page-header" style="animation: fadeInDown 0.6s ease-out;">
+    <h1>Secure Checkout</h1>
+    <p>Please enter your shipping and billing details to complete your order.</p>
+</div>
+
+<div class="checkout-container">
+    <div class="checkout-form-container"
+        style="background: var(--bg-card); padding: 2rem; border-radius: 12px; border: 1px solid var(--glass-border); animation: fadeInDown 0.6s ease-out 0.2s both;">
+        <h2
+            style="margin-bottom: 2rem; font-size: 1.5rem; border-bottom: 1px solid var(--glass-border); padding-bottom: 1rem;">
+            Shipping Information</h2>
+
+        <form method="post" id="checkout-form">
+            {% csrf_token %}
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem;">
+                <div>
+                    <label for="first_name"
+                        style="display: block; margin-bottom: 0.5rem; color: var(--text-muted);">First Name</label>
+                    <input type="text" id="first_name" name="first_name" required
+                        style="width: 100%; padding: 0.8rem; border-radius: 8px; border: 1px solid var(--glass-border); background: rgba(0,0,0,0.05); color: var(--text-main); outline: none; transition: border-color 0.3s, box-shadow 0.3s;">
+                </div>
+                <div>
+                    <label for="last_name" style="display: block; margin-bottom: 0.5rem; color: var(--text-muted);">Last
+                        Name</label>
+                    <input type="text" id="last_name" name="last_name" required
+                        style="width: 100%; padding: 0.8rem; border-radius: 8px; border: 1px solid var(--glass-border); background: rgba(0,0,0,0.05); color: var(--text-main); outline: none; transition: border-color 0.3s, box-shadow 0.3s;">
+                </div>
+            </div>
+
+            <div style="margin-bottom: 1.5rem;">
+                <label for="email" style="display: block; margin-bottom: 0.5rem; color: var(--text-muted);">Email
+                    Address</label>
+                <input type="email" id="email" name="email" required
+                    style="width: 100%; padding: 0.8rem; border-radius: 8px; border: 1px solid var(--glass-border); background: rgba(0,0,0,0.05); color: var(--text-main); outline: none; transition: border-color 0.3s, box-shadow 0.3s;">
+            </div>
+
+            <div style="margin-bottom: 1.5rem;">
+                <label for="phone" style="display: block; margin-bottom: 0.5rem; color: var(--text-muted);">Phone
+                    Number</label>
+                <input type="tel" id="phone" name="phone" required
+                    style="width: 100%; padding: 0.8rem; border-radius: 8px; border: 1px solid var(--glass-border); background: rgba(0,0,0,0.05); color: var(--text-main); outline: none; transition: border-color 0.3s, box-shadow 0.3s;"
+                    placeholder="For OTP Login">
+            </div>
+
+            <div style="margin-bottom: 1.5rem;">
+                <label for="address" style="display: block; margin-bottom: 0.5rem; color: var(--text-muted);">Shipping
+                    Address</label>
+                <input type="text" id="address" name="address" required
+                    style="width: 100%; padding: 0.8rem; border-radius: 8px; border: 1px solid var(--glass-border); background: rgba(0,0,0,0.05); color: var(--text-main); outline: none; transition: border-color 0.3s, box-shadow 0.3s;">
+            </div>
+
+            <div style="margin-bottom: 2rem;">
+                <label for="city" style="display: block; margin-bottom: 0.5rem; color: var(--text-muted);">City</label>
+                <input type="text" id="city" name="city" required
+                    style="width: 100%; padding: 0.8rem; border-radius: 8px; border: 1px solid var(--glass-border); background: rgba(0,0,0,0.05); color: var(--text-main); outline: none; transition: border-color 0.3s, box-shadow 0.3s;">
+            </div>
+
+            <button type="submit" class="btn-primary"
+                style="width: 100%; padding: 1rem; font-size: 1.1rem; text-transform: uppercase;">Place Order</button>
+        </form>
+    </div>
+
+    <div class="checkout-summary"
+        style="background: var(--bg-card); padding: 2rem; border-radius: 12px; border: 1px solid var(--glass-border); height: fit-content; animation: fadeInDown 0.6s ease-out 0.4s both;">
+        <h2 style="margin-bottom: 1.5rem; font-size: 1.5rem;">Order Summary</h2>
+
+        <div style="margin-bottom: 2rem; max-height: 300px; overflow-y: auto; padding-right: 10px;">
+            {% for item in cart %}
+            <div
+                style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; border-bottom: 1px solid var(--glass-border); padding-bottom: 1rem;">
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    {% if item.product.image_url %}
+                    <img src="{{ item.product.image_url }}" alt="{{ item.product.name }}"
+                        style="width: 50px; height: 50px; object-fit: cover; border-radius: 8px;">
+                    {% endif %}
+                    <div>
+                        <p style="font-weight: 600;">{{ item.product.name }}</p>
+                        <form action="{% url 'cart_update' item.product.id %}" method="post" style="display: inline-flex; align-items: center; background: rgba(0,0,0,0.05); padding: 5px; border-radius: 20px; border: 1px solid var(--glass-border); margin-top: 5px;">
+                            {% csrf_token %}
+                            <input type="number" name="quantity" value="{{ item.quantity }}" min="1" max="99" style="width: 40px; background: transparent; border: none; color: var(--text-main); text-align: center; font-size: 0.9rem; outline: none; -moz-appearance: textfield;">
+                            <button type="submit" style="background: var(--gradient-primary); border: none; border-radius: 50%; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: white; margin-left: 5px; transition: transform 0.2s; box-shadow: 0 2px 5px rgba(255, 92, 159, 0.4);" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'" title="Update">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6M2.13 15.57a9 9 0 1 0 3.84-10.36L2 8M21.5 8l-4 4-4-4"></path></svg>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+                <p style="font-weight: bold;">${{ item.total_price }}</p>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div style="display: flex; justify-content: space-between; margin-bottom: 1rem; color: var(--text-muted);">
+            <span>Subtotal</span>
+            <span>${{ cart.get_total_price }}</span>
+        </div>
+        <div
+            style="display: flex; justify-content: space-between; margin-bottom: 1.5rem; color: var(--text-muted); border-bottom: 1px solid var(--glass-border); padding-bottom: 1.5rem;">
+            <span>Standard Shipping</span>
+            <span>Free</span>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; font-size: 1.5rem; font-weight: 800;">
+            <span>Total</span>
+            <span style="color: var(--accent);">${{ cart.get_total_price }}</span>
+        </div>
+    </div>
+</div>
+
+<style>
+    .checkout-container {
+        display: grid;
+        grid-template-columns: 3fr 2fr;
+        gap: 2rem;
+    }
+
+    @media (max-width: 900px) {
+        .checkout-container {
+            grid-template-columns: 1fr;
+        }
+
+        .checkout-summary {
+            order: -1;
+            /* Show summary first on mobile */
+        }
+    }
+
+    input:focus {
+        border-color: var(--accent) !important;
+        box-shadow: 0 0 0 2px rgba(255, 138, 191, 0.2);
+    }
+</style>
+{% endblock %}

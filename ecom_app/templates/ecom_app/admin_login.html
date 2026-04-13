@@ -1,0 +1,42 @@
+{% extends "ecom_app/base.html" %}
+
+{% block title %}Admin Login | Apex Die-Cast{% endblock %}
+
+{% block content %}
+<div class="page-header" style="animation: fadeInDown 0.6s ease-out;">
+    <h1>Admin Login</h1>
+    <p>Sign in with your superuser credentials to access the admin dashboard.</p>
+</div>
+
+<div style="max-width: 500px; margin: 0 auto; background: var(--bg-card); padding: 2.5rem; border-radius: 12px; border: 1px solid var(--glass-border); animation: fadeInDown 0.6s ease-out 0.2s both;">
+    {% if form.errors %}
+    <div style="background: rgba(255, 99, 132, 0.1); border: 1px solid rgba(255, 99, 132, 0.5); padding: 1rem; border-radius: 8px; margin-bottom: 1.5rem; color: #ffadcc;">
+        <strong>Error:</strong> Invalid username or password. Please try again.
+    </div>
+    {% endif %}
+
+    <form method="post" action="{% url 'admin_login' %}">
+        {% csrf_token %}
+        <div style="margin-bottom: 2rem;">
+            <label for="username" style="display: block; margin-bottom: 0.5rem; color: var(--text-muted); font-size: 1.1rem;">Username</label>
+            <input type="text" id="username" name="username" required 
+                style="width: 100%; padding: 1rem; border-radius: 8px; border: 1px solid var(--glass-border); background: rgba(0,0,0,0.05); color: var(--text-main); outline: none; transition: border-color 0.3s, box-shadow 0.3s; font-size: 1.1rem;">
+        </div>
+
+        <div style="margin-bottom: 2rem;">
+            <label for="password" style="display: block; margin-bottom: 0.5rem; color: var(--text-muted); font-size: 1.1rem;">Password</label>
+            <input type="password" id="password" name="password" required 
+                style="width: 100%; padding: 1rem; border-radius: 8px; border: 1px solid var(--glass-border); background: rgba(0,0,0,0.05); color: var(--text-main); outline: none; transition: border-color 0.3s, box-shadow 0.3s; font-size: 1.1rem;">
+        </div>
+
+        <button type="submit" class="btn-primary" style="width: 100%; padding: 1rem; font-size: 1.2rem; text-transform: uppercase;">Login as Admin</button>
+    </form>
+</div>
+
+<style>
+    input:focus {
+        border-color: var(--accent) !important;
+        box-shadow: 0 0 0 2px rgba(255, 138, 191, 0.2);
+    }
+</style>
+{% endblock %}

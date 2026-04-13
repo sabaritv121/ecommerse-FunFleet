@@ -1,0 +1,63 @@
+{% extends "ecom_app/base.html" %}
+
+{% block title %}Admin Dashboard | Apex Die-Cast{% endblock %}
+
+{% block content %}
+<div class="page-header" style="animation: fadeInDown 0.6s ease-out; margin-bottom: 2rem;">
+    <h1>Admin Dashboard</h1>
+    <p>Manage your inventory of premium die-cast models.</p>
+</div>
+
+<div style="background: var(--bg-card); border: 1px solid var(--glass-border); border-radius: 12px; padding: 2rem; animation: fadeInDown 0.6s ease-out 0.2s both;">
+    
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 1px solid var(--glass-border);">
+        <h2 style="font-size: 1.5rem; color: var(--text-main);">Product Inventory</h2>
+        <a href="{% url 'add_product' %}" class="btn-primary" style="padding: 0.6rem 1.2rem; font-size: 0.9rem;">+ Add New Product</a>
+        <a href="{% url 'admin_purchase_history' %}" class="btn-primary" style="padding: 0.6rem 1.2rem; font-size: 0.9rem;">Purchase history</a>
+    </div>
+
+    <div style="overflow-x: auto;">
+        <table style="width: 100%; border-collapse: collapse; text-align: left;">
+            <thead>
+                <tr style="border-bottom: 2px solid var(--glass-border); color: var(--text-muted);">
+                    <th style="padding: 1rem 0.5rem;">Product</th>
+                    <th style="padding: 1rem 0.5rem;">Category</th>
+                    <th style="padding: 1rem 0.5rem;">Price</th>
+                    <th style="padding: 1rem 0.5rem;">Stock</th>
+                    <th style="padding: 1rem 0.5rem;">Scale</th>
+                    <th style="padding: 1rem 0.5rem;">Status</th>
+                    <th style="padding: 1rem 0.5rem; text-align: right;">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for product in products %}
+                <tr style="border-bottom: 1px solid var(--glass-border); transition: background 0.3s;" onmouseover="this.style.background='rgba(0,0,0,0.02)'" onmouseout="this.style.background='transparent'">
+                    <td style="padding: 1rem 0.5rem; font-weight: 600;">{{ product.name }}</td>
+                    <td style="padding: 1rem 0.5rem; color: var(--text-muted);">{{ product.category.name }}</td>
+                    <td style="padding: 1rem 0.5rem;">${{ product.price }}</td>
+                    <td style="padding: 1rem 0.5rem;">
+                        <span style="{% if product.stock < 5 %}color: #e74c3c; font-weight: bold;{% endif %}">{{ product.stock }}</span>
+                    </td>
+                    <td style="padding: 1rem 0.5rem; color: var(--text-muted);">{{ product.scale }}</td>
+                    <td style="padding: 1rem 0.5rem;">
+                        {% if product.is_active %}
+                        <span style="background: rgba(46, 204, 113, 0.15); color: #2ecc71; padding: 4px 8px; border-radius: 4px; font-size: 0.8rem;">Active</span>
+                        {% else %}
+                        <span style="background: rgba(231, 76, 60, 0.15); color: #e74c3c; padding: 4px 8px; border-radius: 4px; font-size: 0.8rem;">Inactive</span>
+                        {% endif %}
+                    </td>
+                    <td style="padding: 1rem 0.5rem; text-align: right; display: flex; justify-content: flex-end; gap: 0.5rem;">
+                        <a href="{% url 'edit_product' pk=product.pk %}" class="btn-outline" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;">Edit</a>
+                        <a href="{% url 'delete_product' pk=product.pk %}" class="btn-outline" style="padding: 0.4rem 0.8rem; font-size: 0.8rem; border-color: rgba(231, 76, 60, 0.5); color: #e74c3c;" onmouseover="this.style.background='rgba(231, 76, 60, 0.1)'" onmouseout="this.style.background='transparent'">Delete</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="7" style="padding: 2rem; text-align: center; color: var(--text-muted);">No products found in inventory.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

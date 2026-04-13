@@ -1,0 +1,37 @@
+{% extends "ecom_app/base.html" %}
+
+{% block title %}Order Confirmed | Apex Die-Cast{% endblock %}
+
+{% block content %}
+<div style="max-width: 800px; margin: 4rem auto; text-align: center; background: var(--bg-card); padding: 4rem 2rem; border-radius: 16px; border: 1px solid var(--glass-border); box-shadow: 0 20px 40px rgba(0,0,0,0.5); animation: zoomIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);">
+    <div style="width: 80px; height: 80px; background: rgba(76, 175, 80, 0.1); color: #4CAF50; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 2rem; animation: pulseSuccess 2s infinite;">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+    </div>
+    
+    <h1 style="font-size: 2.5rem; margin-bottom: 1rem; color: white;">Order Confirmed!</h1>
+    <p style="color: var(--text-muted); font-size: 1.2rem; margin-bottom: 2rem;">Thank you for your purchase, {{ order.first_name }}. Your premium die-cast model is being prepared for shipment.</p>
+    
+    <div style="background: rgba(0,0,0,0.3); padding: 1.5rem; border-radius: 12px; display: inline-block; margin-bottom: 3rem; text-align: left; border: 1px solid var(--glass-border);">
+        <p style="margin-bottom: 0.5rem; color: var(--text-muted);"><strong>Order Number:</strong> <span style="color: white; float: right; margin-left: 2rem;">#{{ order.id|stringformat:"06d" }}</span></p>
+        <p style="color: var(--text-muted);"><strong>Total Amount:</strong> <span style="color: var(--accent); font-weight: bold; float: right;">${{ order.get_total_cost }}</span></p>
+    </div>
+    
+    <div>
+        <a href="{% url 'home' %}" class="btn-primary" style="margin-right: 1rem;">Return to Home</a>
+        <a href="{% url 'product_list' %}" class="btn-outline">Continue Shopping</a>
+    </div>
+</div>
+
+<style>
+    @keyframes zoomIn {
+        from { opacity: 0; transform: scale(0.9); }
+        to { opacity: 1; transform: scale(1); }
+    }
+    
+    @keyframes pulseSuccess {
+        0% { box-shadow: 0 0 0 0 rgba(76, 175, 80, 0.4); }
+        70% { box-shadow: 0 0 0 15px rgba(76, 175, 80, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(76, 175, 80, 0); }
+    }
+</style>
+{% endblock %}

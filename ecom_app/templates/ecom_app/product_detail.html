@@ -1,0 +1,96 @@
+{% extends "ecom_app/base.html" %}
+
+{% block title %}{{ product.name }} | Apex Die-Cast{% endblock %}
+
+{% block content %}
+<div class="product-detail">
+    <div class="product-image-section">
+        {% if product.image_url %}
+        <img src="{{ product.image_url }}" alt="{{ product.name }}" class="product-main-img">
+        {% else %}
+        <div style="height: 400px; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.05); border-radius: 16px; border: 1px solid var(--glass-border);">
+            <p style="color: var(--text-muted);">No Image Available</p>
+        </div>
+        {% endif %}
+    </div>
+    
+    <div class="product-info-section">
+        <a href="{% url 'product_list_by_category' product.category.slug %}" class="badge" style="text-decoration: none; margin-bottom: 1rem; display: inline-block;">{{ product.category.name }}</a>
+        <h1 style="font-size: 2.5rem; margin-bottom: 0.5rem; animation: slideDown 0.5s ease-out;">{{ product.name }}</h1>
+        <p class="card-price" style="font-size: 2rem; margin-bottom: 2rem; animation: slideDown 0.6s ease-out;">${{ product.price }}</p>
+        
+        <div style="margin-bottom: 2rem; animation: slideDown 0.7s ease-out;">
+            <p style="color: var(--text-muted); line-height: 1.6;">{{ product.description }}</p>
+        </div>
+        
+        <div style="background: var(--bg-card); padding: 1.5rem; border-radius: 12px; border: 1px solid var(--glass-border); margin-bottom: 2rem; animation: slideDown 0.8s ease-out;">
+            <h3 style="margin-bottom: 1rem; border-bottom: 1px solid var(--glass-border); padding-bottom: 0.5rem;">Specifications</h3>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                <div>
+                    <span style="color: var(--text-muted); display: block; font-size: 0.9rem;">Scale</span>
+                    <strong>{{ product.scale }}</strong>
+                </div>
+                <div>
+                    <span style="color: var(--text-muted); display: block; font-size: 0.9rem;">Manufacturer</span>
+                    <strong>{{ product.manufacturer }}</strong>
+                </div>
+                <div>
+                    <span style="color: var(--text-muted); display: block; font-size: 0.9rem;">Material</span>
+                    <strong>{{ product.material }}</strong>
+                </div>
+                <div>
+                    <span style="color: var(--text-muted); display: block; font-size: 0.9rem;">Availability</span>
+                    <strong style="color: {% if product.stock > 0 %}#4caf50{% else %}var(--accent){% endif %};">
+                        {% if product.stock > 0 %}In Stock ({{ product.stock }}){% else %}Out of Stock{% endif %}
+                    </strong>
+                </div>
+            </div>
+        </div>
+        
+        <form action="{% url 'cart_add' product.id %}" method="post" style="animation: slideDown 0.9s ease-out; display: flex; gap: 1rem; align-items: center;">
+            {% csrf_token %}
+            <div style="background: rgba(255,255,255,0.05); border-radius: 8px; border: 1px solid var(--glass-border); display: flex; align-items: center; {% if product.stock == 0 %}opacity: 0.5; pointer-events: none;{% endif %}" title="Quantity">
+                <input type="number" name="quantity" value="1" min="1" max="{{ product.stock }}" style="width: 70px; background: transparent; border: none; color: white; text-align: center; font-size: 1.1rem; outline: none; padding: 0.9rem; -moz-appearance: textfield;">
+            </div>
+            <button type="submit" class="btn-primary" style="flex: 1; padding: 1rem; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 1px;" {% if product.stock == 0 %}disabled{% endif %}>
+                {% if product.stock > 0 %}Add to Cart{% else %}Out of Stock{% endif %}
+            </button>
+        </form>
+    </div>
+</div>
+
+<style>
+    .product-detail {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+        margin-top: 2rem;
+    }
+    
+    .product-image-section {
+        perspective: 1000px;
+    }
+
+    .product-main-img {
+        width: 100%;
+        border-radius: 16px;
+        border: 1px solid var(--glass-border);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        animation: floatImg 6s ease-in-out infinite;
+        transform-style: preserve-3d;
+    }
+
+    @keyframes floatImg {
+        0%   { transform: translateY(0px) rotateX(2deg) rotateY(-2deg); }
+        50%  { transform: translateY(-15px) rotateX(-2deg) rotateY(2deg); box-shadow: 0 30px 50px rgba(248,52,52,0.15); }
+        100% { transform: translateY(0px) rotateX(2deg) rotateY(-2deg); }
+    }
+    
+    @media (max-width: 900px) {
+        .product-detail {
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+    }
+</style>
+{% endblock %}

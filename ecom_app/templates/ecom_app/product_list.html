@@ -1,0 +1,46 @@
+{% extends "ecom_app/base.html" %}
+
+{% block title %}
+{% if category %}{{ category.name }}{% else %}All Models{% endif %} | Apex Die-Cast
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>{% if category %}{{ category.name }}{% else %}All Models{% endif %}</h1>
+    <p>Browse our extensive catalog of high-quality die-cast cars.</p>
+</div>
+
+<div style="display: flex; gap: 1rem; margin-bottom: 2rem; overflow-x: auto; padding-bottom: 10px; animation: fadeInDown 0.6s ease-out 0.2s both;">
+    <a href="{% url 'product_list' %}" class="badge" style="{% if not category %}background: var(--accent); color: white; border-color: var(--accent);{% else %}text-decoration: none;{% endif %} font-size: 0.9rem; padding: 8px 16px;">
+        All Models
+    </a>
+    {% for c in categories %}
+    <a href="{% url 'product_list_by_category' c.slug %}" class="badge" style="{% if category.slug == c.slug %}background: var(--accent); color: white; border-color: var(--accent);{% else %}text-decoration: none;{% endif %} font-size: 0.9rem; padding: 8px 16px;">
+        {{ c.name }}
+    </a>
+    {% endfor %}
+</div>
+
+<div class="grid">
+    {% for product in products %}
+    <div class="card">
+        <div class="card-img-container">
+            {% if product.image_url %}
+            <img src="{{ product.image_url }}" alt="{{ product.name }}" class="card-img">
+            {% else %}
+            <div style="color: var(--text-muted); font-size: 0.9rem;">No Image Available</div>
+            {% endif %}
+            <div class="card-img-overlay"></div>
+        </div>
+        <div class="card-body">
+            <div class="badge">{{ product.scale }} | {{ product.manufacturer }}</div>
+            <h3 class="card-title">{{ product.name }}</h3>
+            <div class="card-price">${{ product.price }}</div>
+            <a href="{% url 'product_detail' product.id product.slug %}" class="btn-outline" style="text-align: center;">View Details</a>
+        </div>
+    </div>
+    {% empty %}
+    <p style="grid-column: 1/-1; text-align: center; color: var(--text-muted);">No models found in this category.</p>
+    {% endfor %}
+</div>
+{% endblock %}

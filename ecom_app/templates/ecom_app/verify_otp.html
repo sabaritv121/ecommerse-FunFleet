@@ -1,0 +1,48 @@
+{% extends "ecom_app/base.html" %}
+
+{% block title %}Verify OTP | Apex Die-Cast{% endblock %}
+
+{% block content %}
+<div class="page-header" style="animation: fadeInDown 0.6s ease-out;">
+    <h1>Verify OTP</h1>
+    <p>Please enter the 6-digit code sent to {{ phone }}</p>
+</div>
+
+<div
+    style="max-width: 500px; margin: 0 auto; background: var(--bg-card); padding: 2.5rem; border-radius: 12px; border: 1px solid var(--glass-border); animation: fadeInDown 0.6s ease-out 0.2s both;">
+
+    {% if error %}
+    <div
+        style="background: rgba(255, 80, 80, 0.1); border: 1px solid rgba(255, 80, 80, 0.5); color: #ff8a8a; padding: 1rem; border-radius: 8px; margin-bottom: 2rem; text-align: center;">
+        {{ error }}
+    </div>
+    {% endif %}
+
+    <form method="post" action="{% url 'verify_otp' %}">
+        {% csrf_token %}
+        <div style="margin-bottom: 2rem; text-align: center;">
+            <label for="otp"
+                style="display: block; margin-bottom: 1rem; color: var(--text-muted); font-size: 1.1rem;">Enter 6-Digit
+                Code</label>
+            <input type="text" id="otp" name="otp" required maxlength="6" pattern="\d{6}" placeholder="------"
+                style="width: 60%; padding: 1rem; border-radius: 8px; border: 1px solid var(--glass-border); background: rgba(0,0,0,0.05); color: var(--text-main); outline: none; transition: border-color 0.3s, box-shadow 0.3s; font-size: 2rem; text-align: center; letter-spacing: 0.5rem;">
+        </div>
+
+        <button type="submit" class="btn-primary"
+            style="width: 100%; padding: 1rem; font-size: 1.2rem; text-transform: uppercase;">Verify & Login</button>
+    </form>
+
+    <div style="margin-top: 2rem; text-align: center;">
+        <a href="{% url 'login_request_otp' %}"
+            style="color: var(--text-muted); text-decoration: none; transition: color 0.3s;">Didn't receive code? Change
+            phone number</a>
+    </div>
+</div>
+
+<style>
+    input:focus {
+        border-color: var(--accent) !important;
+        box-shadow: 0 0 0 2px rgba(255, 138, 191, 0.2);
+    }
+</style>
+{% endblock %}
